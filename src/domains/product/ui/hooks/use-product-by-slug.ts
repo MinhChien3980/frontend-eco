@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { Product } from '../../domain/product';
-import { getProductRepo, getProductBySlug } from '../../index';
+import { getProductRepo, GetProductBySlugUsecase } from '../../index';
+import { getDependency } from '@/infrastructure/ioc/container';
+import TYPES from '@/infrastructure/ioc/inversify.types';
 
 export function useProductBySlug(slug: string) {
   const [product, setProduct] = useState<Product | null>(null);
@@ -19,9 +21,13 @@ export function useProductBySlug(slug: string) {
       try {
         setIsLoading(true);
         setError(null);
-        const repo = getProductRepo();
-        const productData = await getProductBySlug(repo)(slug);
-        setProduct(productData);
+        const usecase = getDependency<GetProductBySlugUsecase>(TYPES.GetProductBySlugUsecase);
+        const result = await usecase.execute(slug);
+        if (result.isSuccess() && result.data) {
+          setProduct(result.data as any);
+        } else {
+          throw new Error(result.message || 'Failed to fetch product');
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to fetch product');
       } finally {
