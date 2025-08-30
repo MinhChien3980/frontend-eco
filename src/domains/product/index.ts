@@ -6,8 +6,5 @@ export * from './domain/repository';
 export * from './application/use-cases';
 export * from './application/dtos';
 
-// Infrastructure exports
-export * from './infrastructure/repos';
-
 // Repository factory
 export { getProductRepo } from './infrastructure/repos';

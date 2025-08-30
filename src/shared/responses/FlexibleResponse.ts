@@ -47,7 +47,7 @@ export default class FlexibleResponse<T = unknown> extends BaseResponse<T> {
     errors?: Record<string, string[]>,
     statusCode?: number
   ): FlexibleResponse<T> {
-    return new FlexibleResponse(false, undefined, message, errors, statusCode);
+    return new FlexibleResponse<T>(false, undefined as T, message, errors, statusCode);
   }
 
   /**

@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
-import { getProductRepo, getProductBySlug } from '@/domains/product';
 import { ProductPageContent } from './product-page-content';
+import { GetProductBySlugUsecase } from '@/domains/product/application/use-cases';
+import { getDependency } from '@/infrastructure/ioc/container';
+import TYPES from '@/infrastructure/ioc/inversify.types';
 
 interface ProductPageProps {
   params: Promise<{
@@ -11,13 +13,13 @@ interface ProductPageProps {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   
-  // Fetch product data on the server
-  const repo = getProductRepo();
-  const product = await getProductBySlug(repo)(slug);
+  // Fetch product data on the server using dependency injection
+  const usecase = getDependency<GetProductBySlugUsecase>(TYPES.GetProductBySlugUsecase);
+  const result = await usecase.execute(slug);
   
-  if (!product) {
+  if (!result.isSuccess() || !result.data) {
     notFound();
   }
   
-  return <ProductPageContent product={product} />;
+  return <ProductPageContent product={result.data.toEntity()} />;
 }

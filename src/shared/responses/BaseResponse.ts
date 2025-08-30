@@ -38,7 +38,7 @@ export default class BaseResponse<T = unknown> {
     errors?: Record<string, string[]>,
     statusCode?: number
   ): BaseResponse<T> {
-    return new BaseResponse(false, undefined, message, errors, statusCode);
+    return new BaseResponse<T>(false, undefined as T, message, errors, statusCode);
   }
 
   /**
@@ -52,6 +52,6 @@ export default class BaseResponse<T = unknown> {
    * Check if response has errors
    */
   hasErrors(): boolean {
-    return !this.success || (this.errors && Object.keys(this.errors).length > 0);
+    return !this.success || !!(this.errors && Object.keys(this.errors).length > 0);
   }
 }

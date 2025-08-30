@@ -139,4 +139,36 @@ export default class ProductDTO extends BaseDTO {
       updatedAt: product.updatedAt?.toISOString(),
     });
   }
+
+  /**
+   * Convert DTO to Product entity
+   */
+  toEntity(): any {
+    return {
+      id: this.id,
+      name: this.name,
+      description: this.description,
+      shortDescription: this.shortDescription,
+      price: this.price,
+      originalPrice: this.originalPrice,
+      slug: this.slug,
+      sku: this.sku,
+      images: this.images,
+      categoryId: this.categoryId,
+      categoryName: this.categoryName,
+      brandId: this.brandId,
+      brandName: this.brandName,
+      isActive: this.isActive,
+      isFeatured: this.isFeatured,
+      stockQuantity: this.stockQuantity,
+      weight: this.weight,
+      dimensions: this.dimensions,
+      tags: this.tags,
+      rating: this.rating,
+      reviewCount: this.reviewCount,
+      metadata: this.metadata,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt,
+    };
+  }
 }
